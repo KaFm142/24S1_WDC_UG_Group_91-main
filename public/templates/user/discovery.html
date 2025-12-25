@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Discovery</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/userSite.css">
+
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module" defer></script>
+	<script type="module" src="/javascripts/user/userSite.js" defer></script>
+</head>
+
+<body>
+	<div id="app" v-if="isLoaded">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/discovery" class="chooseLink">Discovery</a>
+			<a href="/newsfeed">Newsfeed</a>
+			<a href="/my-organisations">My Organisations</a>
+			<a href="/my-events">My Events</a>
+		</div>
+		<div class="content">
+			<div id="pageDescription">
+				<div class="pdContent">
+					<h1>Welcome to Vollies: Empowering Communities Through Volunteerism</h1>
+					<p>At Vollies, we connect passionate individuals with meaningful volunteer
+						opportunities, fostering
+						a
+						culture of service and empowerment. Our mission is to build vibrant
+						communities by matching
+						volunteers with aligned roles and supporting organizations through events
+						and resources.</p>
+					<h2>Why Volunteer With Vollies?</h2>
+					<ul>
+						<li>Meaningful Opportunities: Find roles that align with your passions
+							and values.</li>
+						<li>Community Impact: Join a network committed to positive change.</li>
+						<li>Personal Growth: Gain skills, expand your network, and give
+							back.</li>
+					</ul>
+					<p>Join us today and be part of a dynamic community transforming
+						communities for a brighter future!
+					</p>
+				</div>
+			</div>
+
+			<div id="pageContent">
+				<div id="upcomingEvents">
+					<h2>Upcoming Events</h2>
+					<p class="link" @click="displayAll(1)">View All Events</p>
+					<div id="eventList">
+						<div v-for="item in allEvents.slice(0, 5)" @click="linkEvent(item.eventID)" :key="item.eventID"
+							class="eventContent">
+							<img :src="item.imageUrl" :alt="item.title">
+							<div class="eventText">
+								<h3>{{ item.title }}</h3>
+								<p>Date: {{ formatDate(item.date) }}</p>
+								<p>Location: {{ item.location }}</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="featureOrganisation">
+					<h2>Featured Organisations</h2>
+					<p class="link" @click="displayAll(0)">View All Organisations</p>
+
+					<div v-for="org in allOrganisations.slice(0, 5)" :key="org.name"
+						@click="linkOrganisation(org.organisation_id)" class="organisationlist">
+						<img :src="'../../images/orgs/profiles/' + org.organisation_id + '.png'" :alt="org.name">
+						<div class="organisationContent">
+							<h2>{{ org.name }}</h2>
+							<a :href="org.webUrl">{{
+								org.webUrl }}</a>
+							<p>Description: {{ org.description }}</p>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<page-footer></page-footer>
+
+		</div>
+	</div>
+
+</body>
+</html>

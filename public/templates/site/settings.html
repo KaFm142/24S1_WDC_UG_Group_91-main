@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Settings</title>
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/org.css">
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/style.css">
+	<link rel="stylesheet" href="../../stylesheets/modifyUser.css">
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/site/settings.js"></script>
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+
+
+
+		<div class="login-container">
+			<form id = "setting-form">
+				<div id="userInfo">
+					<img :src="'../../images/users/' + user.username + '.png'" alt="user.username">
+				</div>
+
+				<div class="input-photo">
+                    <label @click="triggerFileUpload" class="upload-label" style="text-decoration: underline; cursor: pointer;">Upload Photo</label>
+                    <input type="file" id="upload-picture" @change="handleFileUpload" style="display: none;">
+                </div>
+				<hr>
+				<div class="input">
+					<label for="new-first-name">First Name:</label>
+					<input type="text" id="new-first-name" v-model="user.firstName">
+				</div>
+				<div class="input">
+					<label for="new-last-name">Last Name:</label>
+					<input type="text" id="new-last-name" v-model="user.lastName">
+				</div>
+
+				<div class="input">
+					<label for="new-username">Username:</label>
+					<input type="text" id="new-username" v-model="user.username">
+				</div>
+				<div class="input">
+					<label for="new-email">Email:</label>
+					<input type="email" id="new-email" v-model="user.email">
+				</div>
+
+				<div class="flex">
+					<button type="submit" class="submit" @click.prevent="updateUser">Save Changes</button>
+				</div>
+			</form>
+		</div>
+
+
+		<page-footer></page-footer>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Organisation</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/org.css">
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/site/org.js"></script>
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+
+		<div id="navigation" v-if="userStatus != 'manager'">
+			<a href="/discovery" class="chooseLink">Discovery</a>
+			<a href="/newsfeed">Newsfeed</a>
+			<a href="/my-organisations">My Organisations</a>
+			<a href="/my-events">My Events</a>
+		</div>
+
+		<div id="navigation" v-if="userStatus == 'manager'">
+			<a href="/manager" class="chooseLink">My Organisation</a>
+			<a href="/manager/events">Events</a>
+			<a href="/manager/posts">Posts</a>
+			<a href="/manager/members">Members</a>
+		</div>
+
+		<div class="content">
+			<div id="orgHeader" :style="{backgroundImage: 'url(' + headerURL + ')'}">
+			</div>
+
+			<div id="orgInfo">
+				<div id="orgLogo">
+					<img :src="pfpURL" :alt="'Image Alt Text:' + org.name + ' logo'">
+				</div>
+				<h2>{{org.name}}</h2>
+				<div id="orgButtons" v-if='userStatus == "unjoined"'>
+					<div class="buttons">
+						<h2>Join</h2>
+					</div>
+				</div>
+				<div id="orgButtons" v-if='userStatus == "joined"'>
+					<div id="orgDropdown">
+						<h3>&#9657; Notification Settings</h3>
+						<div id="orgDropContent">
+							<h3>Mute Notifs</h3>
+							<h3>Posts & Events</h3>
+							<h3>Posts Only</h3>
+							<h3>Events Only</h3>
+						</div>
+					</div>
+					<div class="buttons" id="orgLeave">
+						<h3>Leave</h3>
+					</div>
+				</div>
+				<div id="orgButtons" v-if='userStatus == "manager" || userStatus == "admin"'>
+					<a href="/manager/edit/org">
+						<div class="buttons" id="orgEdit">
+							<h2>Edit</h2>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<div id="pageContent">
+				<h2 id="orgDes">{{org.description}}</h2>
+				<div id="upcomingEvents">
+					<h2>Upcoming Events:</h2>
+					<div id="eventList">
+						<div v-for="event in events" :key="event.name" class="eventContent">
+							<a v-bind:href="'/manager/edit/event?id=' + event.event_id">
+								<img :src="event.imageURL" :alt="'Image Alt Text: ' + event.name">
+								<div class="eventText">
+
+									<h3>{{ event.name }}</h3>
+									<p>Date: {{ formatDate(event.datetime) }}</p>
+									<p>Location:{{ event.location }}</p>
+								</div>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div id="posts">
+					<h2>Posts:</h2>
+					<div v-for="post in posts">
+						<a  v-bind:href="'/manager/edit/post?id=' + post.post_id">
+						<div class="widget">
+							<div class="postDetails">
+								<h3>{{ post.title }}</h3>
+								<p>Posted: {{ convertDatetime(post.timestamp) }}</p>
+								<p>{{ post.text }}</p>
+								<img class="postImage" :src="post.imageURL" :alt="'Image Alt Text: ' + post.title">
+							</div>
+						</div>
+						</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+		<page-footer></page-footer>
+	</div>
+</body>
+
+</html>

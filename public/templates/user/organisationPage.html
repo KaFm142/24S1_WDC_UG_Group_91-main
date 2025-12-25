@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Organisations</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/userSite.css">
+
+	<!--Fonts-->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/user/userSite.js"></script>
+</head>
+
+<body>
+	<div id="app" v-if="isLoaded">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/discovery">Discovery</a>
+			<a href="/newsfeed">Newsfeed</a>
+			<a href="/my-organisations" class="chooseLink">My Organisations</a>
+			<a href="/my-events">My Events</a>
+
+		</div>
+
+		<div class="content">
+			<div id="orgDescription">
+				<img :src="selectedOrganisation.imageUrl" alt="orgLogo">
+				<h1>{{ selectedOrganisation.name}}</h1>
+
+				<select id="noti" v-model="notification" v-if="joined" @change="updateNotification()">
+					<option value=0 selected>No notification</option>
+					<option value=1>Receive All Notification</option>
+					<option value=2>Receive Events Notification</option>
+					<option value=3>Receive Post Notification</option>
+				</select>
+
+
+				<button id="join" type="button" v-if="!joined" @click="changeOrg()">Join</button>
+				<button id="leave" type="button" v-if="joined" @click="changeOrg()">Leave</button>
+
+			</div>
+			<div id="pageContent">
+				<div id="text">{{selectedOrganisation.description }}</div>
+				<div id="upcomingEvents">
+					<h2>Upcoming Events</h2>
+					<div id="eventList">
+						<div v-for="item in orgEvents.slice(0, 5)" v-if="item.type === 'event'"
+							@click="linkEvent(item.eventID)" :key="item.type + item.date" class="eventContent">
+							<img :src="item.imageUrl" :alt="item.title">
+							<div class="eventText">
+								<h3>{{ item.title }}</h3>
+								<p>Date: {{ formatDate(item.date) }}</p>
+								<p>Location: {{ item.location }}</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<h2>Upcoming Post</h2>
+				<div v-for="(item, index) in orgPosts" :key="index">
+					<template>
+						<div class="widget">
+							<div class="postDetails">
+								<h3>{{ item.title }}</h3>
+								<p>Date: {{ formatDate(item.date) }}</p>
+								<p>{{ item.description }}</p>
+								<img class="postImage" :src="item.imageUrl" :alt="item.imageUrl">
+							</div>
+						</div>
+					</template>
+				</div>
+			</div>
+		</div>
+
+		<page-footer></page-footer>
+
+	</div>
+
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Modify/Create Event</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/style.css">
+	<link rel="stylesheet" href="../../stylesheets/modifyEvent.css">
+
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/manager/modifyEvent.js"></script>
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/manager">My Organisation</a>
+			<a href="/manager/events" class="chooseLink">Events</a>
+			<a href="/manager/posts">Posts</a>
+			<a href="/manager/members">Members</a>
+		</div>
+
+		<div id="content">
+			<back-button id="back"></back-button>
+			<h2>Events:</h2>
+			<hr>
+			<div id="box">
+				<div id="upper">
+					<div id="imageHolder">
+						<img :src="imageURL" alt="Event Image">
+						<input type="file" name="uploadfile" id="imgUpload" @change="sendImage()"/>
+					</div>
+
+					<div id="form">
+						<form class="fill">
+							<label for="inputName">Event Name:</label>
+							<input type="text" name="inputTitle" maxlength="99" v-model="name">
+						</form>
+						<form class="fill">
+							<label for="inputName">Date:</label>
+							<input type="datetime-local" name="inputTitle" v-model="datetimeLocal">
+						</form>
+						<form class="fill">
+							<label for="inputName">Location:</label>
+							<input type="text" name="inputTitle" v-model="location">
+						</form>
+						<form class="text">
+							<label for="inputContent">Summary:</label>
+							<textarea class="inputField" name="inputContent" maxlength="99"
+								v-model="summary"></textarea>
+						</form>
+
+					</div>
+
+				</div>
+				<hr>
+				<div id="lower">
+					<form class="text" id="des">
+						<label for="inputContent">Description:</label>
+						<br />
+						<textarea name="inputContent" v-model="description"></textarea>
+					</form>
+					<p id="uiIndicator">{{uiMessage}}</p>
+					<br v-if="uiMessage == ''" />
+					<div id="button">
+
+						<button type="button" class="delete" @click="delEvent()">Delete</button>
+						<button type="button" class="formButton save"  v-if="eventID === 'new'"
+							@click="newEvent()">Save Changes</button>
+						<button type="button" class="formButton save" v-else @click="updateEvent()">Save
+							Changes</button>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<page-footer></page-footer>
+	</div>
+</body>
+
+</html>

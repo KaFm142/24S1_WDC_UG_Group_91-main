@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>My Organisations</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/userSite.css">
+
+	<!--Fonts-->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/user/userSite.js"></script>
+</head>
+
+<body>
+	<div id="app" v-if="isLoaded">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/discovery">Discovery</a>
+			<a href="/newsfeed">Newsfeed</a>
+			<a href="/my-organisations" class="chooseLink">My Organisations</a>
+			<a href="/my-events">My Events</a>
+
+		</div>
+
+		<div class="content topmargin" id="pageContent">
+			<h2>Your Organisations:</h2>
+			<h3 class="subtitle">Your joined organisations will appear here once you've
+				clicked Join.</h3>
+			<div id="myOrgsList">
+				<div class="orgWidget clickable" v-for="org in organisations"
+					@click="linkOrganisation(org.organisation_id)">
+					<div class="orgContent">
+						<img :src="org.imageUrl" :alt="org.imageUrl">
+					</div>
+					<div class="orgText">
+						<h3>{{ org.name }}</h3>
+						<p>{{ org.description }}</p>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<page-footer></page-footer>
+	</div>
+
+</body>
+
+</html>

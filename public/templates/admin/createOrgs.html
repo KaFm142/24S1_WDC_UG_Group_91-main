@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Modify/Create Org</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/style.css">
+	<link rel="stylesheet" href="../../stylesheets/modifyOrg.css">
+
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/admin.css">
+
+
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/admin/createOrgs.js"></script>
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/admin" class="chooseLink">Organisations</a>
+			<a href="/admin/users">Users</a>
+		</div>
+
+		<div id="content">
+			<h2>Organisation:</h2>
+			<hr>
+			<div id="box">
+				<div id="headerHolder">
+					<img :src="headerURL" alt="organisation header">
+					<input type="file" name="uploadfile" id="headerUpload" @change="sendHeader()" />
+				</div>
+
+				<div id="innerbox">
+				<div id="imageHolder">
+					<img :src="pfpURL" alt="organisation logo">
+					<input type="file" name="uploadfile" id="imgUpload" @change="sendLogo()" />
+				</div>
+
+				<div id="form">
+					<form id="title">
+						<label for="inputTitle">Name:</label>
+						<input class="inputField" type="text" name="inputTitle" v-model="orgName">
+					</form>
+					<form id="formContent">
+						<label for="inputContent">Description:</label>
+						<textarea class="inputField" name="inputContent" v-model="orgDes"></textarea>
+					</form>
+					<div id="button">
+						<button type="button" id="delete" @click="discard()">Discard Changes</button>
+						<button type="button" class="save" @click="createOrg()">Save Changes</button>
+					</div>
+				</div>
+				</div>
+			</div>
+		</div>
+
+		<page-footer></page-footer>
+	</div>
+</body>
+
+</html>

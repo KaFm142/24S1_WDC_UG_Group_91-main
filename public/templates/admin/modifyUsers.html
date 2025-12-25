@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Modify Users</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/style.css">
+	<link rel="stylesheet" href="../../stylesheets/modifyUser.css">
+
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/admin/modifyUsers.js"></script>
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/admin">Organisations</a>
+			<a href="/admin/users" class="chooseLink">Users</a>
+		</div>
+
+		<div id="login-container2">
+			<div id="userInfo">
+				<img :src="'../../images/users/' + user.username + '.png'" :alt="user.username">
+			</div>
+			<div class="input-photo">
+				<label @click="triggerFileUpload" class="upload-label"
+					style="text-decoration: underline; cursor: pointer;">Upload Photo</label>
+				<input type="file" id="upload-picture" @change="handleFileUpload" style="display: none;">
+			</div>
+			<hr>
+			<div id="upper">
+				<div id="form">
+					<div class="input">
+						<label for="inputName">Username:</label>
+						<input type="text" name="inputTitle" v-model="user.username">
+					</div>
+					<div class="input">
+						<label for="inputName">First name:</label>
+						<input type="text" name="inputTitle" v-model="user.first_name">
+					</div>
+					<div class="input">
+						<label for="inputName">Last name:</label>
+						<input type="text" name="inputTitle" v-model="user.last_name">
+					</div>
+					<div class="input">
+						<label for="inputName">Email:</label>
+						<input type="text" name="inputTitle" v-model="user.email">
+					</div>
+
+				</div>
+			</div>
+			<form class="fill">
+				<label for="inputRole">Role:</label>
+				<select v-model="user.role_id">
+					<option value="1">User</option>
+					<option value="2">Manager</option>
+					<option value="3">Admin</option>
+				</select>
+			</form>
+			<form class="fill">
+				<label for="inputOrganization">Organization:</label>
+				<select v-model="user.selectedOrganization" :disabled="!isManagerRole">
+					<option v-for="org in organizations" :key="org.organisation_id" :value="org.organisation_id">
+						{{ org.name }}
+					</option>
+				</select>
+			</form>
+			<div id="lower">
+				<div id="boxes">
+					<button type="button" class="btn" v-if="isLoaded" @click="saveChanges">Save Changes</button>
+					<button type="button" class="btn" id="load" v-if="!isLoaded">Loading</button>
+
+				</div>
+			</div>
+		</div>
+		<page-footer></page-footer>
+	</div>
+
+</body>
+
+</html>

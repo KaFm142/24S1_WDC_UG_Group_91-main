@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Contact Us</title>
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/style.css">
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script type="module" src="/javascripts/app.js"></script>
+	<script type="module" src="/javascripts/site/contactUs.js"></script>
+
+
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+		<div class="pageContent">
+			<div id="contactUs">
+				<h1 id="contact-title">Contact us</h1>
+				<p>Thank you for your interest in reaching out to us. We value your feedback, inquiries, and
+					suggestions.
+				</p>
+				<form id="contact-us-container" class="widget" @submit.prevent="contactUs" method="POST">
+					<div class="input">
+						<label for="name">Name:</label>
+						<input type="text" id="name" name="name" v-model="name" placeholder="Enter your name" required
+							autocomplete="name">
+					</div>
+					<div class="input">
+						<label for="email">Email:</label>
+						<input type="email" id="email" name="email" v-model="email" placeholder="Enter your email"
+							required autocomplete="email">
+					</div>
+					<div class="input">
+						<label for="message">Message:</label>
+						<textarea id="message" name="message" v-model="message"
+							placeholder="Enter your message to us here" rows="5" required></textarea>
+					</div>
+
+					<button type="submit" class="btn2">Submit</button>
+				</form>
+
+				<hr>
+				<div>
+					<h3>Below are the other ways you can get in touch with us:</h3>
+					<div>
+						<ul>
+							<li><a href="mailto:">vollies91@gmail.com</a></li>
+							<li>Address</li>
+						</ul>
+						<ul>
+							<li>+56 123 123</li>
+							<li>Social Media:</li>
+						</ul>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<page-footer></page-footer>
+	</div>
+</body>
+
+</html>

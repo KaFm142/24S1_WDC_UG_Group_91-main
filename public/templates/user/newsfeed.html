@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Newsfeed</title>
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/userSite.css">
+
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+	<!-- JS -->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/user/userSite.js"></script>
+</head>
+
+<body>
+	<div id="app" v-if="isLoaded">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/discovery">Discovery</a>
+			<a href="/newsfeed" class="chooseLink">Newsfeed</a>
+			<a href="/my-organisations">My Organisations</a>
+			<a href="/my-events">My Events</a>
+		</div>
+
+		<div class="content newsfeed">
+			<div v-for="(item, index) in sortedData" :key="index">
+				<template v-if="item.type === 'post'">
+					<!-- Display posts -->
+					<div class="widget">
+						<div class="postDetails">
+							<h3>{{ item.title }}</h3>
+							<p>Date: {{ formatDate(item.date) }}</p>
+							<p>{{ item.description }}</p>
+							<img class="postImage" :src="item.imageUrl" :alt="item.imageUrl">
+						</div>
+					</div>
+				</template>
+
+				<template v-else-if="item.type === 'event'">
+					<!-- Display events -->
+					<div class="widget clickable" id="flex" @click="linkEvent(item.eventID)">
+						<div class="eventImage">
+							<img :src="item.imageUrl" :alt="item.imageUrl">
+						</div>
+						<div class="eventDetails">
+							<p>Date: {{ formatDate(item.date) }}</p>
+							<h3>{{ item.title }}</h3>
+							<p>Location: {{ item.location }}</p>
+							<p>{{ item.description }}</p>
+						</div>
+					</div>
+				</template>
+			</div>
+		</div>
+
+		<page-footer></page-footer>
+	</div>
+</body>
+
+</html>

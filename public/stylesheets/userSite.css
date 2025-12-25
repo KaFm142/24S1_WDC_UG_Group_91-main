@@ -1,0 +1,407 @@
+/* This is a css file for user's html */
+
+/* Discovery */
+#pageDescription {
+	position: relative;
+	overflow: hidden;
+	color: white;
+}
+
+#pageDescription:before {
+	content: "";
+	background-image: linear-gradient(rgba(198, 198, 198, 0),
+			rgba(202, 202, 202, 0.15)), url("../../images/site/image.png");
+	background-size: cover;
+	display: flexbox;
+	align-items: center;
+	position: absolute;
+	width: 100vw;
+	height: 500px;
+	box-sizing: border-box;
+	opacity: 0.5;
+	z-index: -1;
+
+}
+
+.pdContent {
+	margin: 80px 30px 100px 80px;
+	position: relative;
+	z-index: 1;
+}
+
+.pdContent * {
+	font-size: 15px;
+	margin: 0 6%;
+	line-height: 1.6;
+}
+
+
+#upcomingEvents {
+	padding: 10px;
+	padding-left: 0px;
+	margin-bottom: 2%;
+	padding-bottom: 70px;
+	height: 300px;
+}
+
+#upcomingEvents h2 {
+	margin-bottom: 10px;
+}
+
+#flex {
+	display: flex;
+}
+
+.link {
+	width: max-content;
+	text-decoration: underline;
+	margin: 10px 0;
+	color: gray;
+	font-size: 16px;
+	font-weight: bold;
+}
+
+.link:hover {
+	cursor: pointer;
+	color: black;
+}
+
+#eventList {
+	display: flex;
+	justify-content: flex-start;
+	height: 100px;
+	padding-left: 10px;
+}
+
+#eventList:hover {
+	cursor: pointer;
+}
+
+.eventContent {
+	display: block;
+	height: 300px;
+	width: 200px;
+	margin-left: 0px;
+	margin-right: 20px;
+	margin-bottom: 2%;
+	border-radius: 10px;
+	box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+	transition: transform .2s;
+}
+
+.eventContent:hover {
+	transform: scale(1.02);
+}
+
+.eventContent img {
+	border-radius: 10px 10px 0px 0px;
+	height: 70%;
+	width: 100%;
+}
+
+.eventContent h3 {
+	font-weight: bold;
+}
+
+.eventText {
+	padding: 5px;
+	padding-left: 10px;
+	padding-bottom: 30px;
+}
+
+.eventDetails {
+	width: 60vw;
+}
+
+#featureOrganisation {
+	padding: 10px;
+	padding-left: 0px;
+}
+
+#featureOrganisation h2 {
+	margin-bottom: 10px;
+}
+
+.organisationlist {
+	margin-bottom: 20px;
+	height: 250px;
+	border-radius: 10px;
+	display: flex;
+	box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+	transition: transform .2s;
+}
+
+.organisationlist:hover {
+	transform: scale(1.02);
+	cursor: pointer;
+}
+
+.organisationlist img {
+	border-radius: 10px 0px 0px 10px;
+	width: 350px;
+	box-sizing: border-box;
+
+}
+
+.organisationlist a {
+	color: #1DB55A;
+}
+
+.organisationContent {
+	margin: 10px;
+}
+
+.organisationContent h2 {
+	font-size: 26px;
+}
+
+/* Newsfeed */
+
+.newsfeed {
+	line-height: 1.6;
+	margin: 1.5% 8%;
+
+}
+
+.newsfeed h3 {
+	font-size: 20px;
+	font-size: 20px;
+}
+
+.postDetails {
+	width: 100%;
+	margin: 10px;
+	max-width: fit-content;
+}
+
+.postDetails img {
+	min-height: 20%;
+}
+
+.postDetails h3 {
+	font-weight: bold;
+	font-size: 20px;
+}
+
+.postImage {
+	border-radius: 10px;
+	width: 90%;
+	height: auto;
+	margin-top: 20px;
+	overflow: hidden;
+
+}
+
+.eventImage {
+	width: 300px;
+	height: 200px;
+	margin-right: 50px;
+	overflow: hidden;
+}
+
+.eventImage img {
+	width: 100%;
+	height: auto;
+	border-radius: 10px !important;
+	overflow: hidden;
+}
+
+/* My Organisation */
+#myOrgsList {
+	display: grid;
+	box-sizing: border-box;
+	grid-template-columns: 33% 33% 33%;
+	gap: 30px 50px;
+	max-width: 1000px;
+	margin-bottom: 50px;
+}
+
+.orgWidget {
+	width: 300px;
+	height: 95%;
+	border-radius: 10px;
+	margin-top: 20px;
+	text-align: center;
+	box-sizing: border-box;
+	box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+	transition: transform .2s;
+}
+
+.orgWidget:hover {
+	transform: scale(1.02);
+}
+
+.clickable {
+	cursor: pointer;
+}
+
+.orgWidget:nth-child(3n-1) {
+	justify-self: center;
+}
+
+.orgWidget:nth-child(3n+0) {
+	justify-self: end;
+}
+
+.orgContent {
+	display: block;
+	width: 300px;
+	height: 130px;
+	border-radius: 10px 10px 0px 0px;
+	overflow: hidden;
+}
+
+.orgContent img {
+	width: 100%;
+	overflow-y: hidden;
+}
+
+.orgText {
+	text-align: left;
+	padding: 10px;
+	margin-left: 10px;
+}
+
+.orgText h3 {
+	font-size: 24px;
+	margin-bottom: 2px;
+}
+
+.orgText p {
+	font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+/* Organisation Page */
+#orgDescription {
+	padding-top: 150px;
+	width: 100%;
+	display: flex;
+	position: relative;
+	overflow: hidden;
+	position: relative;
+}
+
+#orgDescription::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 70%;
+	background-image: var(--org-background-image);
+	background-size: cover;
+	filter: blur(80%);
+	z-index: -1;
+}
+
+#orgDescription img {
+	border-radius: 50%;
+	width: 150px;
+	margin-left: 5%;
+}
+
+#orgDescription h1 {
+	padding-top: 1%;
+	width: max-content;
+	font-size: 30px;
+	align-self: center;
+	padding-left: 2%;
+}
+
+#orgDescription button {
+	font-weight: bold;
+	font-size: 20px;
+	height: 50px;
+	width: 80px;
+	border: none;
+	border-radius: 10px;
+	position: absolute;
+	bottom: 3%;
+	right: 10%;
+	transform: translateX(-50%);
+}
+
+#orgDescription button:hover {
+	background-color: grey;
+	cursor: pointer;
+}
+
+#noti {
+	padding: 1%;
+	font-weight: bold;
+	font-size: 15px;
+	height: 50px;
+	max-width: fit-content;
+	border-radius: 10px;
+	position: absolute;
+	right: 20%;
+	bottom: 3%;
+}
+
+#join {
+	background-color: #C8C8C8;
+}
+
+#leave {
+	background-color: #ff9595;
+}
+
+#text {
+	align-self: center;
+	margin: 2%;
+	font-size: 18px;
+}
+
+/* EventPage */
+#component {
+	width: 80%;
+	display: flex;
+	position: relative;
+
+}
+
+#component img {
+	max-width: 40%;
+	margin-right: 3%;
+}
+
+#other {
+	position: absolute;
+	width: 80%;
+	left: 60%;
+	top: 10%;
+}
+
+#other h1 {
+	margin: 1%;
+	font-size: 25px;
+}
+
+#other h2 {
+	margin: 1%;
+	font-size: 23px;
+	font-weight: 600;
+	color: #656565;
+}
+
+#other h3 {
+	margin: 1%;
+	font-size: 20px;
+	font-weight: normal;
+}
+
+#other button {
+	margin-top: 4%;
+	padding: 0px 10px 0px 10px;
+	font-weight: bold;
+	font-size: 20px;
+	border: none;
+	border-radius: 10px;
+	height: 40px;
+	width: 100px;
+}
+
+#other button:hover {
+	cursor: pointer;
+	background-color: gray;
+}

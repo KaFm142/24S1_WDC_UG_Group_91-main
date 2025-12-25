@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Organisation</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/style.css">
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/admin/manageUsers.js"></script>
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+
+		<div id="navigation">
+			<a href="/admin">Organisations</a>
+			<a href="/admin/users" class="chooseLink">Users</a>
+		</div>
+
+		<div class="content wsidebar">
+
+			<div id="sidebarSticky">
+				<a href="#" class="chooseLink" @click="roleFilter = 'all'; filterUsers()">All Users</a>
+				<hr />
+				<a href="#" @click="roleFilter = '1'; filterUsers()">Users</a>
+				<hr />
+				<a href="#" @click="roleFilter = '3'; filterUsers()">Admins</a>
+				<hr />
+				<a href="#" @click="roleFilter = '2'; filterUsers()">Managers</a>
+				<hr />
+			</div>
+
+
+			<div id="sidebarContent">
+				<h2>Users List</h2>
+				<hr />
+				<table>
+					<tr>
+						<th>Name</th>
+						<th colspan="2">Username</th>
+					</tr>
+					<tr v-for="user in users" :key="user.username">
+						<td>{{user.first_name}} {{user.last_name}}</td>
+						<td>{{user.username}}</td>
+						<td id="tableButtons">
+							<a v-bind:href="'/admin/users/' + user.username"><button type="button"
+									class="buttons modify">Modify</button></a>
+							<button type="button" class="buttons delete"
+								@click="deleteUser(user.username)">Delete</button>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+		</div>
+
+		<page-footer></page-footer>
+	</div>
+</body>
+
+</html>

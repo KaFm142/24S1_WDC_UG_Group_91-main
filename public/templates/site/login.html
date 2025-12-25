@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<title>Log In</title>
+
+	<meta charset="UTF-8">
+	<script src="https://kit.fontawesome.com/defe60ba11.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../stylesheets/common.css">
+	<link rel="stylesheet" href="../../stylesheets/style.css">
+	<!--Fonts-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap"
+		rel="stylesheet">
+
+	<!--JS-->
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+	<script src="https://accounts.google.com/gsi/client" async defer></script>
+	<script src="/javascripts/app.js" type="module"></script>
+	<script type="module" src="/javascripts/site/auth.js"></script>
+
+</head>
+
+<body>
+	<div id="app">
+		<page-header></page-header>
+		<div class="content">
+			<form class="login-container widget" @submit.prevent="login" method="post">
+				<h1>LOGIN</h1>
+				<div class="input">
+					<label for="username">Username:</label>
+					<input type="text" id="username" v-model="username" placeholder="username" required>
+				</div>
+				<div class="input">
+					<label for="password">Password:</label>
+					<input type="password" id="password" v-model="password" placeholder="password" required>
+				</div>
+				<div>
+					<button type="submit" id="login-btn" class="buttons">LOGIN</button>
+				</div>
+				<div class="center-container">
+					<div id="g_id_onload"
+						data-client_id="1066906674096-q45fmispe58qt5eghc34sp41cks8tnbc.apps.googleusercontent.com"
+						data-context="signin" data-ux_mode="popup" data-callback="googleLogin" data-auto_prompt="false">
+					</div>
+
+					<div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_black"
+						data-text="signin_with" data-size="medium" data-logo_alignment="left">
+					</div>
+				</div>
+				<div style="margin-top:10px">
+					<a class="link-href" href="/register">Don't have an account yet? Sign up</a>
+				</div>
+			</form>
+		</div>
+
+		<page-footer></page-footer>
+	</div>
+	<script>
+
+		async function restCall(url, method = 'GET', data = null) {
+			try {
+				let payload = {
+					method: method,
+					headers: {
+						'Content-Type': 'application/json',
+					}
+				}
+				if (data) {
+					payload.body = JSON.stringify(data);
+				}
+
+				const response = await fetch(url, payload);
+				if (!response.ok) {
+					throw new Error('Network response was not ok');
+				}
+				return response.json();
+			} catch (error) {
+				throw error;
+			}
+		};
+
+		async function googleLogin(response) {
+			try {
+				let res = await restCall('/auth/g_login', 'POST', response);
+				if (res.role == 'user') {
+					window.location.href = "/";
+				}
+				else if (res.role == 'manager') {
+					window.location.href = "/manager";
+				}
+				else if (res.role == 'admin') {
+					window.location.href = "/admin";
+				}
+			}
+			catch (error) {
+				alert("We couldn't find an account associated with this email. Please try a different email or contact support.");
+			}
+		}
+
+
+
+	</script>
+</body>
+
+</html>
